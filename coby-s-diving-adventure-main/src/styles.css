@@ -1,0 +1,110 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-water: var(--water);
+  --color-water-deep: var(--water-deep);
+  --color-drought: var(--drought);
+  --color-clay: var(--clay);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Dark deep-ocean palette by default */
+  --background: oklch(0.16 0.04 240);
+  --foreground: oklch(0.96 0.01 220);
+  --card: oklch(0.22 0.05 235);
+  --card-foreground: oklch(0.96 0.01 220);
+  --popover: oklch(0.22 0.05 235);
+  --popover-foreground: oklch(0.96 0.01 220);
+  --primary: oklch(0.78 0.14 210);
+  --primary-foreground: oklch(0.15 0.05 240);
+  --secondary: oklch(0.28 0.05 240);
+  --secondary-foreground: oklch(0.96 0.01 220);
+  --muted: oklch(0.25 0.04 240);
+  --muted-foreground: oklch(0.72 0.03 220);
+  --accent: oklch(0.55 0.12 200);
+  --accent-foreground: oklch(0.98 0.01 220);
+  --destructive: oklch(0.6 0.22 30);
+  --destructive-foreground: oklch(0.98 0.01 220);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.7 0.12 210);
+
+  --water: oklch(0.72 0.15 220);
+  --water-deep: oklch(0.35 0.1 245);
+  --drought: oklch(0.68 0.14 55);
+  --clay: oklch(0.55 0.12 45);
+}
+
+@utility glass {
+  background: color-mix(in oklab, var(--card) 45%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklab, white 12%, transparent);
+  box-shadow:
+    0 10px 40px -12px color-mix(in oklab, black 60%, transparent),
+    inset 0 1px 0 color-mix(in oklab, white 10%, transparent);
+}
+
+@utility glass-strong {
+  background: color-mix(in oklab, var(--card) 65%, transparent);
+  backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid color-mix(in oklab, white 16%, transparent);
+  box-shadow:
+    0 20px 60px -20px color-mix(in oklab, black 70%, transparent),
+    inset 0 1px 0 color-mix(in oklab, white 14%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  /* Hide native cursor only when the custom cursor is active. */
+  body.hide-cursor,
+  body.hide-cursor * {
+    cursor: none !important;
+  }
+
+  @media (pointer: coarse) {
+    body.hide-cursor,
+    body.hide-cursor * {
+      cursor: auto !important;
+    }
+  }
+}
